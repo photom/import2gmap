@@ -30,7 +30,9 @@ Not required to produce a build, but catches regressions before packaging.
 npm run dev
 ```
 
-Starts the WXT dev server and opens a browser profile with the unpacked extension loaded and HMR wired up (popup UI + content scripts). Use this while iterating; stop with `Ctrl+C`.
+Starts the WXT dev server and writes a development build to `output/chrome-mv3-dev/` with HMR wired up (popup UI + content scripts). It does not open a browser: load `output/chrome-mv3-dev/` once by following [step 5](#5-load-the-unpacked-build-in-chrome), and keep the server running while iterating. Stop with `Ctrl+C`.
+
+WXT can open a browser automatically when `web-ext` is installed. This repo leaves it out because it more than doubles the number of installed packages, and with them the security alerts.
 
 ## 4. Production build
 
@@ -57,8 +59,8 @@ output/chrome-mv3/icon/{16,32,48,96,128}.png
 
 1. Open `chrome://extensions`.
 2. Enable **デベロッパーモード** (Developer mode) top-right.
-3. **パッケージ化されていない拡張機能を読み込む** (Load unpacked) → select `output/chrome-mv3/`.
-4. Reload the extension after each `npm run build` (or keep `npm run dev` running for auto-reload instead).
+3. **パッケージ化されていない拡張機能を読み込む** (Load unpacked) → select `output/chrome-mv3/` (or `output/chrome-mv3-dev/` for the development build).
+4. Reload the extension after each `npm run build` (the development build reloads by itself while `npm run dev` is running).
 
 ## 6. Package a distributable artifact (optional)
 
@@ -78,6 +80,6 @@ Every command above has a `:firefox` counterpart (`npm run dev:firefox`, `npm ru
 | :--- | :--- | :--- |
 | Install | `npm install` | `node_modules/`, `.wxt/` |
 | Test / typecheck | `npm test`, `npm run compile` | pass/fail only |
-| Dev | `npm run dev` | live-reloading unpacked profile |
+| Dev | `npm run dev` | `output/chrome-mv3-dev/` (auto-reload) |
 | Build | `npm run build` | `output/chrome-mv3/` |
 | Package | `npm run zip` | `output/*.zip` |

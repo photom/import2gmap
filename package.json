@@ -21,18 +21,13 @@
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@types/node": "^26.1.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@wxt-dev/module-react": "^1.1.5",
     "jsdom": "^29.1.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
-    "web-ext": "^10.8.0",
     "wxt": "^0.21.3"
-  },
-  "overrides": {
-    "css-what": "^8.1.0",
-    "parse5": "^8.1.1",
-    "semver": "^7.8.6"
   }
 }
